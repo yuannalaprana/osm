@@ -28,6 +28,7 @@ go run main.go
 GORM `AutoMigrate` and user seeding run automatically on startup.
 
 - Health check: `GET http://localhost:3000/health`
+- Get users: `GET http://localhost:3000/api/users`
 
 ## Default Seeded Users
 
