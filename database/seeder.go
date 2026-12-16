@@ -30,3 +30,21 @@ func SeedUsers() {
 
 	log.Println("User seeding completed")
 }
+
+func SeedProducts() {
+	products := []models.Product{
+		{Name: "Table", Price: 200, Stock: 20},
+		{Name: "Chair", Price: 100, Stock: 40},
+		{Name: "Sofa", Price: 500, Stock: 15},
+		{Name: "TV", Price: 400, Stock: 25},
+		{Name: "Bed", Price: 600, Stock: 10},
+	}
+
+	for _, product := range products {
+		if err := DB.Where(models.Product{Name: product.Name}).FirstOrCreate(&product).Error; err != nil {
+			log.Fatalf("Failed to seed product %s: %v", product.Name, err)
+		}
+	}
+
+	log.Println("Product seeding completed")
+}

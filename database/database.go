@@ -35,7 +35,7 @@ func Connect() {
 		log.Fatalf("Failed to connect to PostgreSQL: %v", err)
 	}
 
-	if err := DB.AutoMigrate(&models.User{}); err != nil {
+	if err := DB.AutoMigrate(&models.User{}, &models.Product{}); err != nil {
 		log.Fatalf("Failed to run database migrations: %v", err)
 	}
 

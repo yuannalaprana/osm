@@ -29,11 +29,15 @@ GORM `AutoMigrate` and user seeding run automatically on startup.
 
 - Health check: `GET http://localhost:3000/health`
 - Get users: `GET http://localhost:3000/api/users`
+- Products:
+  - List: `GET http://localhost:3000/api/products`
+  - Detail: `GET http://localhost:3000/api/products/:id`
+  - Create: `POST http://localhost:3000/api/products`
+  - Update: `PATCH http://localhost:3000/api/products/:id`
 
-## Default Seeded Users
+## Default Seeded Data
 
-On startup, the following users are created automatically if they don't already exist:
+On startup, the following records are created automatically if they don't already exist:
 
-- **Usernames**: `admin`, `admin2`, `admin3`
-- **Default password**: `admin123` (stored as a bcrypt hash)
-- **Status**: `active`
+- **Users**: `admin`, `admin2`, `admin3` (password: `admin123`, bcrypt-hashed; status: `active`)
+- **Products**: `Table` (`200`, stock `20`), `Chair` (`100`, stock `40`), `Sofa` (`500`, stock `15`), `TV` (`400`, stock `25`), `Bed` (`600`, stock `10`)

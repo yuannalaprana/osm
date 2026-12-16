@@ -27,4 +27,14 @@ func Register(app *fiber.App) {
 
 	api := app.Group("/api")
 	api.Get("/users", userHandler.GetUsers)
+
+	productRepository := repositories.NewProductRepository(database.DB)
+	productService := services.NewProductService(productRepository)
+	productHandler := handlers.NewProductHandler(productService)
+
+	products := api.Group("/products")
+	products.Get("/", productHandler.GetProducts)
+	products.Get("/:id", productHandler.GetProduct)
+	products.Post("/", productHandler.CreateProduct)
+	products.Patch("/:id", productHandler.UpdateProduct)
 }
