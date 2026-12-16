@@ -19,6 +19,8 @@ func main() {
 	}
 
 	database.Connect()
+	database.SeedUsers()
+	database.SeedProducts()
 
 	app := fiber.New(fiber.Config{
 		AppName: "Order & Stock Management API",

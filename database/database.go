@@ -5,6 +5,8 @@ import (
 	"log"
 	"os"
 
+	"order-stock-management/models"
+
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
@@ -33,7 +35,11 @@ func Connect() {
 		log.Fatalf("Failed to connect to PostgreSQL: %v", err)
 	}
 
-	log.Println("Connected to PostgreSQL")
+	if err := DB.AutoMigrate(&models.User{}, &models.Product{}); err != nil {
+		log.Fatalf("Failed to run database migrations: %v", err)
+	}
+
+	log.Println("Connected to PostgreSQL and migrated schemas")
 }
 
 func getEnv(key, fallback string) string {
